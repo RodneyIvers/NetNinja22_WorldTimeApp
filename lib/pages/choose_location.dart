@@ -8,10 +8,35 @@ class ChooseLocation extends StatefulWidget {
 }
 
 class _ChooseLocationState extends State<ChooseLocation> {
+  int counter = 0;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    print('choose_location initState method');
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    print('choose_location dispose method');
+
+  }
+
   @override
   Widget build(BuildContext context) {
+    print('choose_location build method');
     return Scaffold(
-      body: Text('choosing location'),
+      body: ElevatedButton(
+        onPressed: () {
+          setState((){
+            counter+=1;
+          });
+        },
+        child:Text('counter is: $counter')
+      ),
       backgroundColor: Colors.grey[200],
       appBar: AppBar(
         backgroundColor: Colors.blue[900],
